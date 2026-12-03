@@ -5,7 +5,7 @@ import Hero from "./components/Hero";
 import ProblemSection from "./components/ProblemSection";
 import PackagesSection from "./components/PackagesSection";
 // import MaintenanceSection from "./components/MaintenanceSection";
-// import ProcessSection from "./components/ProcessSection";
+import ProcessSection from "./components/ProcessSection";
 // import BusinessProfileSection from "./components/BusinessProfileSection";
 import FaqAndContactSection from "./components/FaqAndContactSection";
 import Footer from "./components/Footer";
@@ -26,7 +26,7 @@ export default function App() {
           <ProblemSection />
           <PackagesSection onBookCall={openModal} />
           {/* <MaintenanceSection onBookCall={openModal} /> */}
-          {/* <ProcessSection onBookCall={openModal} /> */}
+          <ProcessSection onBookCall={openModal} />
           {/* <BusinessProfileSection /> */}
           <FaqAndContactSection onBookCall={openModal} />
         </main>

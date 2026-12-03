@@ -3,7 +3,9 @@
 export const NAV_LINKS = [
   { label: "Problems", href: "#problems" },
   { label: "Packages", href: "#packages" },
+  { label: "Process", href: "#process" },
   { label: "FAQ", href: "#faq" },
+ 
 ];
 
  
