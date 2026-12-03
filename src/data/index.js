@@ -48,7 +48,7 @@ export const PACKAGES = [
   {
     id: "starter",
     name: "Starter Website",
-    price: "₹15,000 – ₹20,000",
+    // price: "₹15,000 – ₹20,000",
     badge: null,
     badgeColor: null,
     tagline: "For clinics without a website",
@@ -68,7 +68,7 @@ export const PACKAGES = [
   {
     id: "growth",
     name: "Growth Website",
-    price: "₹30,000 – ₹45,000",
+    // price: "₹30,000 – ₹45,000",
     badge: "Most Popular",
     badgeColor: "emerald",
     tagline: "Everything in Starter, plus growth tools",
@@ -92,7 +92,7 @@ export const PACKAGES = [
   {
     id: "premium",
     name: "Premium Digital Growth",
-    price: "₹60,000 – ₹1,00,000+",
+    // price: "₹60,000 – ₹1,00,000+",
     badge: "Enterprise",
     badgeColor: "violet",
     tagline: "For established & multi-speciality clinics",
@@ -120,7 +120,7 @@ export const MAINTENANCE_PLANS = [
   {
     id: "basic",
     name: "Basic Maintenance",
-    price: "₹1,500 – ₹2,000",
+    // price: "₹1,500 – ₹2,000",
     period: "/ month",
     features: [
       "Website hosting coordination",
@@ -133,7 +133,7 @@ export const MAINTENANCE_PLANS = [
   {
     id: "seo",
     name: "Website + SEO Support",
-    price: "₹3,000 – ₹5,000",
+    // price: "₹3,000 – ₹5,000",
     period: "/ month",
     features: [
       "Everything in Basic Maintenance",
@@ -146,7 +146,7 @@ export const MAINTENANCE_PLANS = [
   {
     id: "advanced",
     name: "Advanced Digital Growth",
-    price: "₹6,000 – ₹10,000",
+    // price: "₹6,000 – ₹10,000",
     period: "/ month",
     features: [
       "Everything in SEO Support",
