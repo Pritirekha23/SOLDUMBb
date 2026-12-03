@@ -1,8 +1,13 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import {
   Send, CheckCircle, Loader, Phone, Mail, Globe, Building2, MessageSquare, User, AlertCircle
 } from "lucide-react";
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const CLINIC_TYPES = [
   "Independent Dental Clinic",
@@ -70,7 +75,7 @@ function inputClass(error) {
 export default function ContactForm() {
   const [form, setForm] = useState(INITIAL);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | submitting | success
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
 
   const validate = () => {
     const e = {};
@@ -89,16 +94,43 @@ export default function ContactForm() {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
     }
+
     setStatus("submitting");
-    // Simulate async submission
-    setTimeout(() => setStatus("success"), 1800);
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          clinic_name: form.clinicName,
+          contact_name: form.contactName,
+          owner_name: form.contactName,
+          phone: form.phone,
+          email: form.email,
+          email_address: form.email,
+          website: form.website || "Not provided",
+          clinic_type: form.clinicType,
+          package: form.package || "Not Sure Yet",
+          message: form.message || "No additional details provided",
+          time: new Intl.DateTimeFormat("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }).format(new Date()),
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
+      setStatus("success");
+    } catch (error) {
+      console.error("EmailJS submission failed:", error);
+      setStatus("error");
+    }
   };
 
   if (status === "success") {
@@ -268,6 +300,18 @@ export default function ContactForm() {
           </>
         )}
       </motion.button>
+
+      {status === "error" && (
+        <motion.p
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center justify-center gap-1.5 text-red-500 text-xs text-center"
+          role="alert"
+        >
+          <AlertCircle size={13} />
+          We couldn&apos;t send your enquiry. Please try again or contact us directly.
+        </motion.p>
+      )}
 
       <p className="text-xs text-slate-400 text-center leading-relaxed">
         No spam, ever. Your details are used only to prepare for your discovery call.
