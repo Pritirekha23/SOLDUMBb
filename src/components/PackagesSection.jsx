@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Check, ArrowRight, Star, Zap, Globe } from "lucide-react";
 import { PACKAGES } from "../data";
 
@@ -34,7 +34,14 @@ const accentMap = {
 };
 
 export default function PackagesSection({ onBookCall }) {
-  const [selected, setSelected] = useState("growth");
+  const [selected, setSelected] = useState("starter");
+
+  const selectPackage = (packageId) => {
+    setSelected(packageId);
+    document
+      .querySelector(`#package-${packageId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+  };
 
   return (
     <section id="packages" className="py-20 md:py-28 bg-white relative overflow-hidden">
@@ -67,7 +74,7 @@ export default function PackagesSection({ onBookCall }) {
             {PACKAGES.map((pkg) => (
               <motion.button
                 key={pkg.id}
-                onClick={() => setSelected(pkg.id)}
+                onClick={() => selectPackage(pkg.id)}
                 className={`relative px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors cursor-pointer ${
                   selected === pkg.id
                     ? "text-slate-900"
@@ -101,6 +108,7 @@ export default function PackagesSection({ onBookCall }) {
             return (
               <motion.div
                 key={pkg.id}
+                id={`package-${pkg.id}`}
                 initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}

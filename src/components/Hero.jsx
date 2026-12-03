@@ -310,7 +310,7 @@ export default function Hero({ onBookCall }) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <span>View Packages (from ₹15K)</span>
+                <span>View Packages </span>
               </motion.button>
 
               <button
