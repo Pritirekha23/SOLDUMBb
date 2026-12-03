@@ -28,7 +28,7 @@ export default function App() {
   }, []);
 
   const whatsappUrl =
-    "https://wa.me/917682086693?text=" +
+    "https://wa.me/917349220149?text=" +
     encodeURIComponent("Hi Soldumb, I would like to discuss a website for my clinic.");
 
   return (
