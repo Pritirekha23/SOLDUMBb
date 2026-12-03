@@ -3,11 +3,10 @@
 export const NAV_LINKS = [
   { label: "Problems", href: "#problems" },
   { label: "Packages", href: "#packages" },
-  { label: "Process", href: "#process" },
-  { label: "Business Profile", href: "#business-profile" },
   { label: "FAQ", href: "#faq" },
 ];
 
+ 
 export const PROBLEMS = [
   {
     id: "no-website",

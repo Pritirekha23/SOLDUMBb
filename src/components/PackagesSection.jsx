@@ -93,7 +93,7 @@ export default function PackagesSection({ onBookCall }) {
         </div>
 
         {/* Cards grid */}
-        <div className="grid md:grid-cols-3 gap-6 items-start">
+        <div className="grid md:grid-cols-3 gap-6 items-stretch">
           {PACKAGES.map((pkg, i) => {
             const a = accentMap[pkg.accentColor];
             const isSelected = selected === pkg.id;
@@ -106,7 +106,7 @@ export default function PackagesSection({ onBookCall }) {
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ delay: i * 0.1, duration: 0.55 }}
                 onClick={() => setSelected(pkg.id)}
-                className={`relative bg-white rounded-2xl border-2 p-6 cursor-pointer transition-all duration-300 ${
+                className={`relative flex h-full flex-col bg-white rounded-2xl border-2 p-6 cursor-pointer transition-all duration-300 ${
                   isSelected
                     ? `${a.activeBorder} shadow-xl`
                     : `border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300`
@@ -153,7 +153,7 @@ export default function PackagesSection({ onBookCall }) {
                 {/* CTA */}
                 <motion.button
                   onClick={(e) => { e.stopPropagation(); onBookCall(); }}
-                  className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${a.btn}`}
+                  className={`mt-auto w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${a.btn}`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
