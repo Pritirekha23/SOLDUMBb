@@ -66,7 +66,7 @@ function LiveClinicPreviewCard() {
 
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100/60">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-            Live Flow
+            Live Flows
           </div>
         </div>
 
